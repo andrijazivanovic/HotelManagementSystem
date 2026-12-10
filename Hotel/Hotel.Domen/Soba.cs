@@ -18,5 +18,5 @@ public class Soba
 
     public List<RezervacijaSoba> RezervacijeSoba { get; set; } = [];
 
-    // RowVersion se NE dodaje sada - tek posle merenja "pre" za temu 8
+    
 }
