@@ -1,8 +1,3 @@
-﻿using Hotel.Domen;
-using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace Hotel.Domen;
 
 public class Rezervacija
@@ -16,4 +11,6 @@ public class Rezervacija
     public Gost? Gost { get; set; }
 
     public List<RezervacijaSoba> RezervacijeSoba { get; set; } = [];
+
+    public int BrojNoci => DatumDo.DayNumber - DatumOd.DayNumber;
 }

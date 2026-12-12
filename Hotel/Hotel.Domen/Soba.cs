@@ -1,8 +1,3 @@
-﻿using Hotel.Domen;
-using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace Hotel.Domen;
 
 public class Soba
@@ -16,7 +11,6 @@ public class Soba
     public int TipSobeId { get; set; }
     public TipSobe? TipSobe { get; set; }
 
+    // M:N sa Rezervacijom preko RezervacijaSoba
     public List<RezervacijaSoba> RezervacijeSoba { get; set; } = [];
-
-    
 }

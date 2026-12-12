@@ -1,7 +1,3 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace Hotel.Domen;
 
 public class Gost
@@ -12,5 +8,6 @@ public class Gost
     public string Email { get; set; } = "";
     public string? Telefon { get; set; }
 
+    // 1:N - jedan gost ima vise rezervacija
     public List<Rezervacija> Rezervacije { get; set; } = [];
 }
