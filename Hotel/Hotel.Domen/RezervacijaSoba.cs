@@ -1,6 +1,6 @@
 namespace Hotel.Domen;
 
-// M:N veza Rezervacija <-> Soba sa dodatnim podatkom
+// M:N veza Rezervacija
 public class RezervacijaSoba
 {
     public int RezervacijaId { get; set; }
@@ -9,7 +9,6 @@ public class RezervacijaSoba
     public int SobaId { get; set; }
     public Soba? Soba { get; set; }
 
-    // dodatni podatak: cena sobe u trenutku rezervacije
-    // (ako menadzer kasnije promeni cenu sobe, postojece rezervacije se ne menjaju)
+    // dodatni podatak cena sobe u trenutku rezervacije
     public decimal CenaPoNoci { get; set; }
 }
