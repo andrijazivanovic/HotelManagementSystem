@@ -1,7 +1,7 @@
 using FluentValidation;
 using Hotel.Domen;
-using Hotel.Domen.Izuzeci;
-using Hotel.Domen.Repozitorijumi;
+using Hotel.Application.Izuzeci;
+using Hotel.Application.Repozitorijumi;
 using MediatR;
 
 namespace Hotel.Application.Sobe.Commands;

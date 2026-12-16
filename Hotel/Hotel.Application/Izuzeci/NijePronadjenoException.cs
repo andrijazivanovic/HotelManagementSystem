@@ -1,6 +1,6 @@
-namespace Hotel.Domen.Izuzeci;
+namespace Hotel.Application.Izuzeci;
 
-//  404 Not Found
+// -> 404 Not Found
 public class NijePronadjenoException : Exception
 {
     public NijePronadjenoException(string entitet, object kljuc)

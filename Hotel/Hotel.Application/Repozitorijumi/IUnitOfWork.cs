@@ -1,7 +1,9 @@
-namespace Hotel.Domen.Repozitorijumi;
+using Hotel.Domen;
 
-// Unit of Work: svi repozitorijumi jednog zahteva dele isti kontekst,
-// a izmene jedne komande se potvrdjuju zajedno jednim pozivom SacuvajAsync.
+namespace Hotel.Application.Repozitorijumi;
+
+// Unit of Work je da svi repozitorijumi jednog zahteva dijele isti kontekst
+
 public interface IUnitOfWork
 {
     ITipSobeRepository TipoviSoba { get; }

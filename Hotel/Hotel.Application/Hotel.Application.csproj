@@ -14,7 +14,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Application zavisi samo od Domena (entiteti + interfejsi repozitorijuma i Unit of Work) -->
+    <!-- Application zavisi samo od Domena (entiteti); interfejse repozitorijuma i Unit of Work definise sam -->
     <ProjectReference Include="..\Hotel.Domen\Hotel.Domen.csproj" />
   </ItemGroup>
 

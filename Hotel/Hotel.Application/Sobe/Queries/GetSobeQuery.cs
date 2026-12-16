@@ -1,5 +1,5 @@
 using Hotel.Domen;
-using Hotel.Domen.Repozitorijumi;
+using Hotel.Application.Repozitorijumi;
 using MediatR;
 
 namespace Hotel.Application.Sobe.Queries;

@@ -1,14 +1,14 @@
 using System.Text.Json.Serialization;
 using FluentValidation;
 using Hotel.Domen;
-using Hotel.Domen.Izuzeci;
-using Hotel.Domen.Repozitorijumi;
+using Hotel.Application.Izuzeci;
+using Hotel.Application.Repozitorijumi;
 using MediatR;
 
 namespace Hotel.Application.Sobe.Commands;
 
-// PUT /api/sobe/{id} - ovde se radi tema 8.
-// Klijent salje CELO stanje sobe kakvo je video kad je otvorio formu.
+// PUT /api/sobe/{id}
+
 public class UpdateSobaCommand : IRequest
 {
     [JsonIgnore] // dolazi iz rute

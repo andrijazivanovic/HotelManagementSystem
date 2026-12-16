@@ -1,4 +1,4 @@
-using Hotel.Domen.Repozitorijumi;
+using Hotel.Application.Repozitorijumi;
 using MediatR;
 
 namespace Hotel.Application.TipoviSoba.Queries;

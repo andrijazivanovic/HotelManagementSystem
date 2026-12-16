@@ -1,4 +1,6 @@
-namespace Hotel.Domen.Repozitorijumi;
+using Hotel.Domen;
+
+namespace Hotel.Application.Repozitorijumi;
 
 public interface ITipSobeRepository
 {
