@@ -9,9 +9,12 @@ namespace Hotel.Infrastructure.Servisi;
 
 public class JwtTokenService : IJwtService
 {
-    // isti kljuc se koristi i u Program.cs za proveru tokena
-    public const string Kljuc = "ovojenekitajnikljuczahotelaplikaciju1234567890";
-    private const int TrajanjeMinuta = 480;
+    private readonly JwtPodesavanja jwt;
+
+    public JwtTokenService(JwtPodesavanja jwt)
+    {
+        this.jwt = jwt;
+    }
 
     public LoginOdgovorDto NapraviToken(Zaposleni korisnik, IList<string> uloge)
     {
@@ -22,9 +25,9 @@ public class JwtTokenService : IJwtService
         };
         claims.AddRange(uloge.Select(u => new Claim("role", u)));
 
-        var istice = DateTime.UtcNow.AddMinutes(TrajanjeMinuta);
+        var istice = DateTime.UtcNow.AddMinutes(jwt.TrajanjeMinuta);
         var credentials = new SigningCredentials(
-            new SymmetricSecurityKey(Encoding.UTF8.GetBytes(Kljuc)),
+            new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt.Kljuc)),
             SecurityAlgorithms.HmacSha256);
 
         var token = new JwtSecurityToken(claims: claims, expires: istice, signingCredentials: credentials);

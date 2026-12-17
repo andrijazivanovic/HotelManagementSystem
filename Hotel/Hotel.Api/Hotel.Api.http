@@ -1,6 +1,87 @@
-@Hotel.Api_HostAddress = http://localhost:5175
+@api = https://localhost:7080
+@tokenM = NALEPI_TOKEN_MENADZERA
+@tokenR = NALEPI_TOKEN_RECEPCIONERA
+### Prijava menadzera
+POST {{api}}/api/auth/login
+Content-Type: application/json
 
-GET {{Hotel.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+{ "korisnickoIme": "menadzer", "lozinka": "menadzer123" }
 
-###
+### 2) Prijava recepcionera
+POST {{api}}/api/auth/login
+Content-Type: application/json
+
+{ "korisnickoIme": "recepcioner", "lozinka": "recepcioner123" }
+
+
+
+### Sve sobe
+GET {{api}}/api/sobe
+Authorization: Bearer {{tokenM}}
+
+### Slobodne dvokrevetne sobe
+GET {{api}}/api/sobe?tipSobeId=2&status=Slobodna
+Authorization: Bearer {{tokenM}}
+
+### Jedna soba
+GET {{api}}/api/sobe/1
+Authorization: Bearer {{tokenM}}
+
+###  menadzer menja CENU 
+PUT {{api}}/api/sobe/1
+Authorization: Bearer {{tokenM}}
+Content-Type: application/json
+
+{ "brojSobe": "101", "sprat": 1, "cenaPoNoci": 4500, "status": "Slobodna", "tipSobeId": 1 }
+
+###  recepcioner menja STATUS 
+PUT {{api}}/api/sobe/1
+Authorization: Bearer {{tokenR}}
+Content-Type: application/json
+
+{ "brojSobe": "101", "sprat": 1, "cenaPoNoci": 4000, "status": "Ciscenje", "tipSobeId": 1 }
+
+### Neispravan zahtev -> 400
+PUT {{api}}/api/sobe/1
+Authorization: Bearer {{tokenM}}
+Content-Type: application/json
+
+{ "brojSobe": "", "sprat": 1, "cenaPoNoci": -5, "status": "Slobodna", "tipSobeId": 1 }
+
+### Recepcioner pokusava da obrise sobu -> 403
+DELETE {{api}}/api/sobe/1
+Authorization: Bearer {{tokenR}}
+
+### Tipovi soba
+GET {{api}}/api/tipovi-soba
+Authorization: Bearer {{tokenM}}
+
+### Brisanje tipa koji ima sobe -> 409
+DELETE {{api}}/api/tipovi-soba/1
+Authorization: Bearer {{tokenM}}
+
+### Gosti
+GET {{api}}/api/gosti
+Authorization: Bearer {{tokenR}}
+
+### Nova rezervacija (M:N sa cenom u trenutku rezervacije)
+POST {{api}}/api/rezervacije
+Authorization: Bearer {{tokenR}}
+Content-Type: application/json
+
+{ "gostId": 1, "datumOd": "2026-12-20", "datumDo": "2026-12-23", "sobaIds": [3, 5] }
+
+### Ista soba u preklapajucem periodu -> 409
+POST {{api}}/api/rezervacije
+Authorization: Bearer {{tokenR}}
+Content-Type: application/json
+
+{ "gostId": 2, "datumOd": "2026-12-22", "datumDo": "2026-12-24", "sobaIds": [3] }
+
+### Rezervacije
+GET {{api}}/api/rezervacije
+Authorization: Bearer {{tokenR}}
+
+### Otkazivanje
+POST {{api}}/api/rezervacije/1/otkazi
+Authorization: Bearer {{tokenR}}

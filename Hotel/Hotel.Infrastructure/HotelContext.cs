@@ -1,7 +1,6 @@
 using Hotel.Domen;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
 
 namespace Hotel.Infrastructure;
 
@@ -13,18 +12,17 @@ public class HotelContext : IdentityDbContext<Zaposleni>
     public DbSet<Rezervacija> Rezervacije { get; set; }
     public DbSet<RezervacijaSoba> RezervacijeSoba { get; set; }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    // connection string i logovanje se podesavaju u Program.cs (AddDbContext),
+    // a connection string se cita iz appsettings.json
+    public HotelContext(DbContextOptions<HotelContext> options) : base(options)
     {
-        optionsBuilder.UseSqlServer(@"Data Source=(localdb)\mssqllocaldb; Initial Catalog=HotelDb; Integrated Security=True;")
-            .LogTo(Console.WriteLine, LogLevel.Information) // ispisuje SQL koji EF salje bazi
-            .EnableSensitiveDataLogging();
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder); 
 
-        
+        // TipSobe 
         modelBuilder.Entity<TipSobe>()
             .Property(t => t.Naziv)
             .HasMaxLength(100);
@@ -33,12 +31,12 @@ public class HotelContext : IdentityDbContext<Zaposleni>
             .HasIndex(t => t.Naziv)
             .IsUnique();
 
-        
+        //  Soba + 1:N TipSobe -> Soba
         modelBuilder.Entity<Soba>()
             .HasOne(s => s.TipSobe)
             .WithMany(t => t.Sobe)
             .HasForeignKey(s => s.TipSobeId)
-            .OnDelete(DeleteBehavior.Restrict); //tip se ne moze obrisat ako ima soba
+            .OnDelete(DeleteBehavior.Restrict); 
 
         modelBuilder.Entity<Soba>()
             .Property(s => s.BrojSobe)
@@ -54,10 +52,10 @@ public class HotelContext : IdentityDbContext<Zaposleni>
 
         modelBuilder.Entity<Soba>()
             .Property(s => s.Status)
-            .HasConversion<string>() // u bazi pise Slobodna a ne 0
+            .HasConversion<string>() 
             .HasMaxLength(20);
 
-        
+        //  Gost
         modelBuilder.Entity<Gost>()
             .Property(g => g.Ime)
             .HasMaxLength(50);
@@ -78,8 +76,7 @@ public class HotelContext : IdentityDbContext<Zaposleni>
             .Property(g => g.Telefon)
             .HasMaxLength(30);
 
-        
-
+        // Rezervacija + 1:N Gost -> Rezervacija
         modelBuilder.Entity<Rezervacija>()
             .HasOne(r => r.Gost)
             .WithMany(g => g.Rezervacije)
@@ -94,7 +91,7 @@ public class HotelContext : IdentityDbContext<Zaposleni>
         modelBuilder.Entity<Rezervacija>()
             .Ignore(r => r.BrojNoci); 
 
-        
+        //  M:N Rezervacija <-> Soba sa dodatnim podatkom 
         modelBuilder.Entity<RezervacijaSoba>()
             .HasKey(rs => new { rs.RezervacijaId, rs.SobaId });
 
