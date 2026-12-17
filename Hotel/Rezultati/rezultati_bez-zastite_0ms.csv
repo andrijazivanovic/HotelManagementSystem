@@ -1,0 +1,31 @@
+Ponavljanje,Par,StatusA,StatusB,CenaPosle,StatusPosle,Izgubljeno
+1,1,204,204,4000,Ciscenje,A (cena)
+1,2,204,204,4100,Slobodna,-
+1,3,204,204,4200,Ciscenje,-
+1,4,204,204,4300,Slobodna,-
+1,5,204,204,4300,Ciscenje,A (cena)
+1,6,204,204,4400,Slobodna,-
+1,7,204,204,4500,Ciscenje,-
+1,8,204,204,4600,Slobodna,-
+1,9,204,204,4700,Ciscenje,-
+1,10,204,204,4800,Slobodna,-
+2,1,204,204,4100,Ciscenje,-
+2,2,204,204,4200,Slobodna,-
+2,3,204,204,4300,Ciscenje,-
+2,4,204,204,4400,Slobodna,-
+2,5,204,204,4500,Ciscenje,-
+2,6,204,204,4600,Slobodna,-
+2,7,204,204,4700,Ciscenje,-
+2,8,204,204,4800,Slobodna,-
+2,9,204,204,4900,Ciscenje,-
+2,10,204,204,5000,Slobodna,-
+3,1,204,204,4100,Ciscenje,-
+3,2,204,204,4200,Slobodna,-
+3,3,204,204,4300,Ciscenje,-
+3,4,204,204,4400,Slobodna,-
+3,5,204,204,4500,Ciscenje,-
+3,6,204,204,4600,Slobodna,-
+3,7,204,204,4700,Ciscenje,-
+3,8,204,204,4800,Slobodna,-
+3,9,204,204,4900,Ciscenje,-
+3,10,204,204,5000,Slobodna,-
