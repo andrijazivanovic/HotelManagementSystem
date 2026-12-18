@@ -79,9 +79,15 @@ namespace Hotel.Infrastructure.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
+                    b.Property<string>("ZaposleniId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("GostId");
+
+                    b.HasIndex("ZaposleniId");
 
                     b.ToTable("Rezervacije");
                 });
@@ -387,7 +393,15 @@ namespace Hotel.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("Hotel.Domen.Zaposleni", "Zaposleni")
+                        .WithMany()
+                        .HasForeignKey("ZaposleniId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.Navigation("Gost");
+
+                    b.Navigation("Zaposleni");
                 });
 
             modelBuilder.Entity("Hotel.Domen.RezervacijaSoba", b =>

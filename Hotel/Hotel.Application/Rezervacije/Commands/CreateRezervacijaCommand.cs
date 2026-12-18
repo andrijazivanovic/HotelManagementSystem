@@ -3,6 +3,7 @@ using Hotel.Domen;
 using Hotel.Application.Izuzeci;
 using Hotel.Application.Repozitorijumi;
 using MediatR;
+using System.Text.Json.Serialization;
 
 namespace Hotel.Application.Rezervacije.Commands;
 
@@ -12,6 +13,9 @@ public class CreateRezervacijaCommand : IRequest<int>
     public DateOnly DatumOd { get; set; }
     public DateOnly DatumDo { get; set; }
     public List<int> SobaIds { get; set; } = [];
+
+    [JsonIgnore]
+    public string ZaposleniId { get; set; } = "";
 }
 
 public class CreateRezervacijaCommandValidator : AbstractValidator<CreateRezervacijaCommand>
@@ -53,6 +57,7 @@ public class CreateRezervacijaCommandHandler : IRequestHandler<CreateRezervacija
         var rezervacija = new Rezervacija
         {
             GostId = request.GostId,
+            ZaposleniId = request.ZaposleniId,
             DatumOd = request.DatumOd,
             DatumDo = request.DatumDo,
             Status = StatusRezervacije.Kreirana

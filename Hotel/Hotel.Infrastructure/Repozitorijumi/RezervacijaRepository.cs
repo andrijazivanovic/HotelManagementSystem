@@ -18,6 +18,7 @@ public class RezervacijaRepository : IRezervacijaRepository
         var upit = context.Rezervacije
             .AsNoTracking()
             .Include(r => r.Gost)
+            .Include(r => r.Zaposleni)
             .Include(r => r.RezervacijeSoba)
                 .ThenInclude(rs => rs.Soba)
             .AsQueryable();
@@ -33,6 +34,7 @@ public class RezervacijaRepository : IRezervacijaRepository
     public Task<Rezervacija?> VratiPoIdAsync(int id, CancellationToken ct) =>
         context.Rezervacije
             .Include(r => r.Gost)
+            .Include(r => r.Zaposleni)
             .Include(r => r.RezervacijeSoba)
                 .ThenInclude(rs => rs.Soba)
             .FirstOrDefaultAsync(r => r.Id == id, ct);

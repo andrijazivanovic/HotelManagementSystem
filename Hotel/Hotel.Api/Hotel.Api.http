@@ -1,6 +1,6 @@
 @api = https://localhost:7080
-@tokenM = token_menadzera
-@tokenR = token_recepcionera
+@tokenM = token_menadzer
+@tokenR = token_recepcioner
 @verzija = row_version_sobe
 ### Prijava menadzera
 POST {{api}}/api/auth/login
@@ -74,6 +74,13 @@ Authorization: Bearer {{tokenR}}
 Content-Type: application/json
 
 { "gostId": 1, "datumOd": "2026-12-20", "datumDo": "2026-12-23", "sobaIds": [3, 5] }
+
+### Nova rezervacija kao menadzer
+POST {{api}}/api/rezervacije
+Authorization: Bearer {{tokenM}}
+Content-Type: application/json
+
+{ "gostId": 2, "datumOd": "2026-12-27", "datumDo": "2026-12-29", "sobaIds": [1] }
 
 ### Ista soba u preklapajucem periodu -> 409
 POST {{api}}/api/rezervacije

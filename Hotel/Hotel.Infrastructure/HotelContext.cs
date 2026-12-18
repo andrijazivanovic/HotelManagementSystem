@@ -89,6 +89,12 @@ public class HotelContext : IdentityDbContext<Zaposleni>
             .OnDelete(DeleteBehavior.Restrict);
 
         modelBuilder.Entity<Rezervacija>()
+            .HasOne(r => r.Zaposleni)
+            .WithMany()
+            .HasForeignKey(r => r.ZaposleniId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Rezervacija>()
             .Property(r => r.Status)
             .HasConversion<string>()
             .HasMaxLength(20);

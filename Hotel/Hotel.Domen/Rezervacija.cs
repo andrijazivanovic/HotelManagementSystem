@@ -10,6 +10,9 @@ public class Rezervacija
     public int GostId { get; set; }
     public Gost? Gost { get; set; }
 
+    public string ZaposleniId { get; set; } = "";
+    public Zaposleni? Zaposleni { get; set; }
+
     public List<RezervacijaSoba> RezervacijeSoba { get; set; } = [];
 
     public int BrojNoci => DatumDo.DayNumber - DatumOd.DayNumber;

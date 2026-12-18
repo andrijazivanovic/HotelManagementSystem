@@ -34,6 +34,7 @@ public class RezervacijeController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] CreateRezervacijaCommand command)
     {
+        command.ZaposleniId = User.FindFirst("sub")!.Value;
         var id = await sender.Send(command);
         return CreatedAtAction(nameof(GetById), new { id }, new { id });
     }
