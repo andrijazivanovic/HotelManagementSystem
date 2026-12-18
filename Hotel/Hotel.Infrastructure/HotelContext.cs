@@ -55,6 +55,12 @@ public class HotelContext : IdentityDbContext<Zaposleni>
             .HasConversion<string>() 
             .HasMaxLength(20);
 
+        // Tema 8: rowversion kolona kao concurrency token.
+        // EF je dodaje u WHERE svakog UPDATE-a: ... WHERE Id = @id AND RowVersion = @staraVerzija
+        modelBuilder.Entity<Soba>()
+            .Property(s => s.RowVersion)
+            .IsRowVersion();
+
         //  Gost
         modelBuilder.Entity<Gost>()
             .Property(g => g.Ime)

@@ -26,6 +26,10 @@ public class GlobalExceptionHandler : IExceptionHandler
             PoslovnoPraviloException e => Results.Problem(
                 title: "Krsenje poslovnog pravila", detail: e.Message, statusCode: StatusCodes.Status409Conflict),
 
+            // Tema 8: neko je sacuvao noviju verziju podatka
+            KonkurentnaIzmenaException e => Results.Problem(
+                title: "Konflikt izmena", detail: e.Message, statusCode: StatusCodes.Status409Conflict),
+
             AuthException e => Results.Problem(
                 title: "Prijava nije uspela", detail: e.Message, statusCode: StatusCodes.Status401Unauthorized),
 

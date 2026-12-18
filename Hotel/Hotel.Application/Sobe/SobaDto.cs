@@ -9,10 +9,11 @@ public record SobaDto(
     decimal CenaPoNoci,
     StatusSobe Status,
     int TipSobeId,
-    string TipSobe);
+    string TipSobe,
+    byte[] RowVersion); // tema 8: klijent je vraca pri izmeni
 
 public static class SobaMapiranje
 {
     public static SobaDto UDto(this Soba s) =>
-        new(s.Id, s.BrojSobe, s.Sprat, s.CenaPoNoci, s.Status, s.TipSobeId, s.TipSobe?.Naziv ?? "");
+        new(s.Id, s.BrojSobe, s.Sprat, s.CenaPoNoci, s.Status, s.TipSobeId, s.TipSobe?.Naziv ?? "", s.RowVersion);
 }

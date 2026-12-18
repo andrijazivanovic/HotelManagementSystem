@@ -18,6 +18,9 @@ public class UpdateSobaCommand : IRequest
     public decimal CenaPoNoci { get; set; }
     public StatusSobe Status { get; set; }
     public int TipSobeId { get; set; }
+
+    // Tema 8: verzija sobe koju je klijent dobio u GET odgovoru
+    public byte[] RowVersion { get; set; } = [];
 }
 
 public class UpdateSobaCommandValidator : AbstractValidator<UpdateSobaCommand>
@@ -36,6 +39,8 @@ public class UpdateSobaCommandValidator : AbstractValidator<UpdateSobaCommand>
             .IsInEnum().WithMessage("Status sobe nije ispravan (Slobodna, Ciscenje, VanUpotrebe).");
         RuleFor(x => x.TipSobeId)
             .GreaterThan(0).WithMessage("Tip sobe je obavezan.");
+        RuleFor(x => x.RowVersion)
+            .NotEmpty().WithMessage("RowVersion je obavezan: posaljite verziju sobe koju ste dobili u GET odgovoru.");
     }
 }
 
@@ -63,8 +68,11 @@ public class UpdateSobaCommandHandler : IRequestHandler<UpdateSobaCommand>
             throw new PoslovnoPraviloException($"Soba sa brojem {request.BrojSobe} vec postoji.");
         }
 
-        // Sva polja se prepisuju vrednostima iz zahteva.
-        // Ako je klijent video staru verziju sobe, ovde ce tiho pregaziti tudju izmenu (lost update).
+        // Tema 8: EF ce u UPDATE dodati "AND RowVersion = <verzija klijenta>".
+        // Ako je neko u medjuvremenu sacuvao sobu, UPDATE promeni 0 redova
+        // -> DbUpdateConcurrencyException -> KonkurentnaIzmenaException -> 409 Conflict.
+        uow.Sobe.PostaviOcekivanuVerziju(soba, request.RowVersion);
+
         soba.BrojSobe = request.BrojSobe;
         soba.Sprat = request.Sprat;
         soba.CenaPoNoci = request.CenaPoNoci;

@@ -11,4 +11,7 @@ public interface ISobaRepository
     Task<bool> ImaRezervacijeAsync(int id, CancellationToken ct);
     void Dodaj(Soba soba);
     void Obrisi(Soba soba);
+
+    // Tema 8: verzija koju je klijent video kad je otvorio sobu
+    void PostaviOcekivanuVerziju(Soba soba, byte[] rowVersion);
 }

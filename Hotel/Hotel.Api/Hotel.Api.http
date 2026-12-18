@@ -1,6 +1,7 @@
 @api = https://localhost:7080
 @tokenM = NALEPI_TOKEN_MENADZERA
 @tokenR = NALEPI_TOKEN_RECEPCIONERA
+@verzija = NALEPI_ROWVERSION
 ### Prijava menadzera
 POST {{api}}/api/auth/login
 Content-Type: application/json
@@ -27,26 +28,29 @@ Authorization: Bearer {{tokenM}}
 GET {{api}}/api/sobe/1
 Authorization: Bearer {{tokenM}}
 
-###  menadzer menja CENU 
+
+
+
+###  menadzer menja CENU -> 204
 PUT {{api}}/api/sobe/1
 Authorization: Bearer {{tokenM}}
 Content-Type: application/json
 
-{ "brojSobe": "101", "sprat": 1, "cenaPoNoci": 4500, "status": "Slobodna", "tipSobeId": 1 }
+{ "brojSobe": "101", "sprat": 1, "cenaPoNoci": 4500, "status": "Slobodna", "tipSobeId": 1, "rowVersion": "{{verzija}}" }
 
-###  recepcioner menja STATUS 
+###  recepcioner menja STATUS sa istom (sada zastarelom) verzijom -> 409
 PUT {{api}}/api/sobe/1
 Authorization: Bearer {{tokenR}}
 Content-Type: application/json
 
-{ "brojSobe": "101", "sprat": 1, "cenaPoNoci": 4000, "status": "Ciscenje", "tipSobeId": 1 }
+{ "brojSobe": "101", "sprat": 1, "cenaPoNoci": 4000, "status": "Ciscenje", "tipSobeId": 1, "rowVersion": "{{verzija}}" }
 
 ### Neispravan zahtev -> 400
 PUT {{api}}/api/sobe/1
 Authorization: Bearer {{tokenM}}
 Content-Type: application/json
 
-{ "brojSobe": "", "sprat": 1, "cenaPoNoci": -5, "status": "Slobodna", "tipSobeId": 1 }
+{ "brojSobe": "", "sprat": 1, "cenaPoNoci": -5, "status": "Slobodna", "tipSobeId": 1, "rowVersion": "{{verzija}}" }
 
 ### Recepcioner pokusava da obrise sobu -> 403
 DELETE {{api}}/api/sobe/1
