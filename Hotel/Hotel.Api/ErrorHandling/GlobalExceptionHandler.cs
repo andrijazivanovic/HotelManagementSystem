@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Diagnostics;
 
 namespace Hotel.Api.ErrorHandling;
 
-// Jedno mesto gde se izuzeci iz aplikacionog sloja prevode u HTTP statusne kodove.
+// Jedno mesto gde se izuzeci iz aplikacionog sloja prevode u HTTP statusne kodove
 public class GlobalExceptionHandler : IExceptionHandler
 {
     public async ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
@@ -26,7 +26,7 @@ public class GlobalExceptionHandler : IExceptionHandler
             PoslovnoPraviloException e => Results.Problem(
                 title: "Krsenje poslovnog pravila", detail: e.Message, statusCode: StatusCodes.Status409Conflict),
 
-            // Tema 8: neko je sacuvao noviju verziju podatka
+            
             KonkurentnaIzmenaException e => Results.Problem(
                 title: "Konflikt izmena", detail: e.Message, statusCode: StatusCodes.Status409Conflict),
 
@@ -38,7 +38,7 @@ public class GlobalExceptionHandler : IExceptionHandler
 
         if (odgovor == null)
         {
-            return false; // nepoznata greska -> 500
+            return false; 
         }
 
         await odgovor.ExecuteAsync(httpContext);

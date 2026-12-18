@@ -14,7 +14,6 @@ public class Soba
     // M:N sa Rezervacijom preko RezervacijaSoba
     public List<RezervacijaSoba> RezervacijeSoba { get; set; } = [];
 
-    // Tema 8: concurrency token. SQL Server ga sam menja pri svakom UPDATE-u.
-    // Namerno null (a ne prazan niz) da EF ne pokusa da upise vrednost pri INSERT-u.
+    //null a ne prazan niz da EF ne pokusa da upise vrednost pri INSERT
     public byte[] RowVersion { get; set; } = null!;
 }

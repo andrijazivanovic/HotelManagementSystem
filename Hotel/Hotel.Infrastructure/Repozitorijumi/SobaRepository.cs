@@ -49,10 +49,11 @@ public class SobaRepository : ISobaRepository
 
     public void Obrisi(Soba soba) => context.Sobe.Remove(soba);
 
-    // Tema 8: KLJUCNI KORAK.
-    // EF u WHERE stavlja ORIGINALNU vrednost RowVersion-a. Bez ovoga bi to bila verzija
-    // koju je handler upravo ucitao (uvek najnovija), pa zastita ne bi nista uhvatila.
-    // Ovako se poredi sa verzijom koju je KLIJENT video.
+
+
+
+
+    // EF u WHERE stavlja ORIGINALNU vrednost RowVersion-a. 
     public void PostaviOcekivanuVerziju(Soba soba, byte[] rowVersion)
     {
         context.Entry(soba).Property(s => s.RowVersion).OriginalValue = rowVersion;

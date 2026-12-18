@@ -10,7 +10,7 @@ public record SobaDto(
     StatusSobe Status,
     int TipSobeId,
     string TipSobe,
-    byte[] RowVersion); // tema 8: klijent je vraca pri izmeni
+    byte[] RowVersion); //klijent je vraca pri izmeni
 
 public static class SobaMapiranje
 {

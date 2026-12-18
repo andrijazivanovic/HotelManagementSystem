@@ -1,6 +1,6 @@
 namespace Hotel.Application.Izuzeci;
 
-// Tema 8 -> 409 Conflict
+
 public class KonkurentnaIzmenaException : Exception
 {
     public KonkurentnaIzmenaException(Exception unutrasnji)

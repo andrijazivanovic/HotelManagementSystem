@@ -19,7 +19,7 @@ public class UpdateSobaCommand : IRequest
     public StatusSobe Status { get; set; }
     public int TipSobeId { get; set; }
 
-    // Tema 8: verzija sobe koju je klijent dobio u GET odgovoru
+    //verzija sobe koju je klijent dobio u GET odgovoru
     public byte[] RowVersion { get; set; } = [];
 }
 
@@ -68,9 +68,9 @@ public class UpdateSobaCommandHandler : IRequestHandler<UpdateSobaCommand>
             throw new PoslovnoPraviloException($"Soba sa brojem {request.BrojSobe} vec postoji.");
         }
 
-        // Tema 8: EF ce u UPDATE dodati "AND RowVersion = <verzija klijenta>".
+      
         // Ako je neko u medjuvremenu sacuvao sobu, UPDATE promeni 0 redova
-        // -> DbUpdateConcurrencyException -> KonkurentnaIzmenaException -> 409 Conflict.
+        
         uow.Sobe.PostaviOcekivanuVerziju(soba, request.RowVersion);
 
         soba.BrojSobe = request.BrojSobe;

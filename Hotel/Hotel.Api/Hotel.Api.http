@@ -1,7 +1,7 @@
 @api = https://localhost:7080
-@tokenM = NALEPI_TOKEN_MENADZERA
-@tokenR = NALEPI_TOKEN_RECEPCIONERA
-@verzija = NALEPI_ROWVERSION
+@tokenM = token_menadzera
+@tokenR = token_recepcionera
+@verzija = row_version_sobe
 ### Prijava menadzera
 POST {{api}}/api/auth/login
 Content-Type: application/json
@@ -68,7 +68,7 @@ Authorization: Bearer {{tokenM}}
 GET {{api}}/api/gosti
 Authorization: Bearer {{tokenR}}
 
-### Nova rezervacija (M:N sa cenom u trenutku rezervacije)
+### Nova rezervacija 
 POST {{api}}/api/rezervacije
 Authorization: Bearer {{tokenR}}
 Content-Type: application/json
